@@ -4,6 +4,7 @@ from wordcloud import WordCloud
 import pandas as pd
 from collections import Counter
 import emoji
+import os
 
 def fetch_stats(selected_user,df):
     # if selected_user == 'Overall':
@@ -55,8 +56,8 @@ def most_busy_users(df):
     return busy_users , df
 
 def create_wordcloud(selected_user,df):
-    f = open(r"C:\Users\Mozassam Imam\Desktop\AI\CampusX\Projects\WhatsAppChatAnalyzer\stop_hinglish.txt", 'r')
-    stop_words = f.read().split()
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    stop_words = open(os.path.join(BASE_DIR, 'stop_hinglish.txt'), encoding='utf-8')
     
     if selected_user != 'Overall':
         df = df[df['user'] == selected_user]
